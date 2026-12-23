@@ -1,0 +1,9 @@
+{
+  "run": "bioclip_ft_morel",
+  "prior_weight": 0.3,
+  "test_top1": 0.9589381999170469,
+  "test_top5": 0.9921194525093322,
+  "test_top1_with_prior": 0.9647449191206968,
+  "test_photos": 2411,
+  "temperature": 0.6346558073734172
+}

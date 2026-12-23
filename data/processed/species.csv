@@ -1,0 +1,58 @@
+taxon_id,scientific_name,name_es,name_en,observations,observations_argentina,worldwide_topup,all_grades
+48715,Amanita muscaria,hongo matamoscas,Fly Agaric,1558,276,False,False
+179171,Ganoderma australe,Oreja de palo,southern bracket,679,3,False,False
+1618086,Gloeosoma vitellinum,Oreja gelatinosa,,648,62,False,False
+55501,Stereum hirsutum,Hongo cola de guajolote,hairy curtain crust,607,80,False,False
+54134,Trametes versicolor,Cola de pavo,turkey-tail,604,133,False,False
+549906,Mycena cyanocephala,Hongo azul,,599,21,False,False
+47392,Coprinus comatus,Barbuda,Shaggy Mane,595,1336,False,False
+1525548,Collybia nuda,Pie azul,Blewit,549,19,False,False
+118032,Guepiniopsis alpina,Gomita del Bosque,alpine jelly cone,511,126,False,False
+130200,Russula sardonia,Rúsula acre,Primrose Brittlegill,510,5,False,False
+83196,Gymnopilus junonius,Hongo de la Risa,Spectacular Rustgill,500,70,False,False
+64587,Cyttaria espinosae,Digüeñe,Lihueñe,440,3,False,False
+1636371,Thaxterogaster magellanicus,Hongo morado,,404,212,False,False
+1074029,Fistulina antarctica,Lengua de vaca,,388,156,False,False
+717304,Anthracophyllum discolor,,,383,0,False,False
+802830,Cyttaria hariotii,Llao Llao,,351,400,False,False
+701218,Marasmiellus alliiodorus,Hongo ajo,,345,0,False,False
+63460,Mycena haematopus,Micena sangrante,Bleeding Fairy Helmet,341,33,False,False
+563710,Amanita toxica,,Lazo's Deadly Amanita,264,0,False,False
+344507,Plectania chilensis,Milcao del monte,,254,0,False,False
+1077563,Bondarzewia guaitecasensis,Gargal picante,,249,47,False,False
+1112168,Mycena chusqueophila,Micena de la quila,,246,2,False,False
+53488,Suillus luteus,Babosillo,Purple-veiled Slippery Jack,236,14,False,False
+118131,Cyathus olla,Nido de Pájaro,field bird's nest fungus,231,4,False,False
+1129435,Butyriboletus loyo,Loyo,,229,0,False,False
+56314,Coprinellus disseminatus,Sombrillitas,Trooping Crumble Cap,220,292,False,False
+808134,Entoloma necopinatum,Hongo verde,,219,0,False,False
+67661,Amanita rubescens,Amanita rojiza,blusher,216,1,False,False
+54573,Schizophyllum commune,Nanacate,splitgill mushroom,215,881,False,False
+118027,Calocera cornea,Cuernecillo gelatinoso,club-like tuning fork,194,9,False,False
+349693,Phaeoclavulina flaccida,Falso changle,,193,1,False,False
+119969,Battarrea phalloides,Zanco arenoso,Sandy Stilt-puffball,185,62,False,False
+48716,Aleuria aurantia,Cáscara de naranja,orange peel fungus,177,23,False,False
+51872,Hygrocybe conica,Hongo cono de cera,Witch's Hat,174,21,False,False
+348720,Volvopluteus gloiocephalus,,Stubble Rosegill,172,22,False,False
+890481,Mycena subulifera,Micena viscosa,,167,0,False,False
+48529,Tremella mesenterica,Hongo temblón amarillo,witch's butter,166,113,False,False
+48494,Pleurotus ostreatus,Gírgola Común,Oyster Mushroom,160,37,False,False
+64583,Cyttaria darwinii,Pan de Indio,Darwin's fungus,158,253,False,False
+711672,Cortinarius lebre,Lebre,,158,0,False,False
+179262,Tetrapyrgos alba,,,156,3,False,False
+118036,Chondrostereum purpureum,Hongo Púrpura de Madera,Silverleaf Fungus,154,28,False,False
+355947,Laetiporus portentosus,Coigo,white punk,151,19,False,False
+1096606,Puccinia magellanica,Óxido de Calafate,,146,156,False,False
+1113252,Amanita aurantiovelata,Amanita gayana,Chilean Orange Dust Amanita,146,0,False,False
+63236,Laccaria laccata,agrito,deceiver,135,23,False,False
+55474,Bolbitius titubans,Hongo huevo estrellado,yellow fieldcap,131,8,False,False
+155197,Lactarius deliciosus,enchilado,saffron milkcap,131,26,False,False
+951587,Gyromitra antarctica,Chicharrón de monte,,130,39,False,False
+379833,Hypholoma frowardii,,,113,88,False,False
+67594,Flammulina velutipes,Hongo de Invierno,Velvet Foot,111,189,False,False
+179257,Geastrum fornicatum,Estrella de tierra,Arched Earthstar,109,1,False,False
+515920,Cyttaria hookeri,Dihueñe mohoso del ñirre,,109,116,False,False
+865975,Austrobasidium pehueldeni,,,108,0,False,False
+1090705,Amanita diemii,Piojento,Diem's Amanita,105,2,False,False
+52135,Amanita phalloides,Hongo de la muerte,Deathcap,21,42,True,False
+56830,Morchella,Morchelas,true morels,129,23,False,True

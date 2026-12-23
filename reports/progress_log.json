@@ -1,0 +1,82 @@
+[
+  {
+    "date": "2026-12-09",
+    "title": "Project set up from the bird app",
+    "text": "Copied the Chile Bird ID pipeline (code only) and adapted the data stage to fungi: iNaturalist taxon 47170, research-grade observations in Chile, up to 300 observations and 3 photos per observation per species."
+  },
+  {
+    "date": "2026-12-09",
+    "title": "Species chosen: 55 + the death cap",
+    "text": "55 Chilean fungi species have at least 100 research-grade observations (birds had 75 above 200). Lichens (class Lecanoromycetes, 99 species) are left out: one lichen class would attract every lichen photo. Species with fewer than 300 usable Chilean observations are topped up with Argentine ones, for training only. The death cap (Amanita phalloides) was added as a safety species: deadly in Chile but with only 21 research-grade Chilean observations, so its training photos come mostly from outside Chile, and 45 worldwide observations are held back as a separate safety test."
+  },
+  {
+    "date": "2026-12-09",
+    "title": "Toxicity from Lazo's atlas",
+    "text": "Toxicity levels are taken from Waldo Lazo, Hongos de Chile: Atlas micológico, 2nd ed. (2016), pp. 277-303, with page numbers: 3 deadly (Amanita toxica, Gyromitra antarctica, Amanita phalloides), 3 toxic, 1 mild, 7 suspect (the atlas warns about the whole genus). Russula sardonia and Entoloma necopinatum are not in the atlas and still need a source. The app will never say a species is edible."
+  },
+  {
+    "date": "2026-12-09",
+    "title": "Photos downloaded and split",
+    "text": "18,869 photos from 11,081 observations. Split by observation, so photos of one mushroom never sit on both sides: validation and test are Chilean only; Argentine photos are train only; worldwide death caps are 85% train, 15% test_world."
+  },
+  {
+    "date": "2026-12-09",
+    "title": "First baselines: BioCLIP zero-shot and linear probe (whole photos)",
+    "text": "Zero-shot BioCLIP, with no training, gets 71.5% top-1 (76.0% with the place-and-season prior). A logistic regression on frozen BioCLIP embeddings gets 92.6% top-1 (95% interval 91.3-93.8%), 99.1% top-5, and 93.4% with the prior. That is already above the bird project's linear probe (84.3%), probably because many of these fungi are visually distinctive. The probe uses balanced class weights and C = 10, both chosen on validation (C = 10 is a peak: 20, 50 and 100 were tried too). Hardest species: Laetiporus portentosus (55%, 29 test photos) and Amanita diemii (65%, 20 photos); most confusions are between look-alike brackets (Stereum hirsutum and Trametes versicolor) and among the Cyttaria species."
+  },
+  {
+    "date": "2026-12-09",
+    "title": "Safety check of the linear probe",
+    "text": "Of 77 Chilean test photos of deadly species, 72 get a deadly species as the top guess (93.5%) and 75 have one in the top 3 (97.4%); on 81 held-out worldwide death-cap photos, 96.3% and 98.8%. The misses matter more than the averages. Three Amanita toxica photos were named Amanita diemii (twice) and Volvopluteus gloiocephalus, with A. toxica second each time. Two Gyromitra antarctica photos were named Cyttaria darwinii and Ganoderma australe, with no deadly species in the top 3. Three death-cap photos (from two observations) were named Suillus luteus, Volvopluteus gloiocephalus and Pleurotus ostreatus. Volvopluteus is a well-known death-cap look-alike with no warning of its own. Consequences for the app: warn whenever a deadly species is in the top 3, not only when it is the top guess, and show a look-alike warning for species that the model confuses with deadly ones. In the other direction, 9 of 2,310 non-deadly photos (mostly Amanita diemii) were named a deadly species, a false alarm the app can afford."
+  },
+  {
+    "date": "2026-12-10",
+    "title": "Mushroom detector (OWLv2)",
+    "text": "The bird detector cannot be reused: COCO has no mushroom class. OWLv2, an open-vocabulary detector, finds objects from text prompts; it is asked for a mushroom, a fungus, a bracket fungus on wood, a jelly fungus, a puffball and a cup fungus. The crop box covers the best detection plus any other scoring at least 60% of it, so clusters (troops of Mycena) are not cut to one cap. It found a fungus in 93.6% of the 18,869 photos (about 55 minutes on the RTX 4050). On a visual check of 16 photos the boxes were right on most; one cluster missed its main mushroom and one box was loose."
+  },
+  {
+    "date": "2026-12-10",
+    "title": "Cropping does not help fungi",
+    "text": "Unlike birds (where cropping added 2.6 to 5.8 points), cropping to the detected fungus does not help: the linear probe gets 93.6% on validation with crops vs 93.8% on whole photos (test: 92.0% vs 92.6%, within noise), and zero-shot behaves the same. Fungi photos are mostly close-ups; birds were often specks. Averaging the whole-photo and crop embeddings does help a little (94.5% on validation), but it would put OWLv2 (hundreds of MB, slow on a phone) in the browser and double the classifier's work, so the app will use whole photos. The two-view result is kept as an option."
+  },
+  {
+    "date": "2026-12-10",
+    "title": "Fine-tuning BioCLIP end to end (paused, to rerun on 10 December)",
+    "text": "Same recipe as the bird project, on whole photos: start from the linear probe (93.8% on validation), train every layer with smaller learning rates for lower layers (layer decay 0.75), label smoothing, 8 epochs, best epoch picked on validation, then a WiSE-FT blend with the original weights chosen on validation. New for fungi: the loss weights species by mean count / their count, as the balanced probe did, and colour augmentation only changes brightness and contrast because cap colour is a field mark. A first run was stopped after 4 of 8 epochs to free the laptop overnight: validation top-1 went from 93.8% to 95.5% after epoch 1 and 95.6% after epoch 4, so fine-tuning helps here too. Nothing was saved (the script saves at the end); it will be rerun in full."
+  },
+  {
+    "date": "2026-12-10",
+    "title": "Fine-tuned BioCLIP: 95.7% on test, safety checked",
+    "text": "The full 8-epoch run took about 32 minutes. Validation top-1 rose from 93.8% (linear probe) to 96.4%; the WiSE-FT blend kept the fully fine-tuned weights (alpha 1.0), since smaller blends scored 95.6 to 96.2% on validation. On the Chilean test set (2,387 photos, 1,389 observations) the image model scores 95.7% top-1 (95% interval 94.7 to 96.6%) and 99.3% top-5, vs 92.6% for the probe; mean per-species top-1 is 96.1% (probe 92.5%). The place-and-season prior adds 0.4 points (96.1%, weight 0.3 chosen on validation). Safety: of 77 test photos of deadly species (Amanita toxica, A. phalloides, Gyromitra antarctica), 93.5% get a deadly species as top guess (same as the probe) and 98.7% have one in the top 3 (probe 97.4%); held-out worldwide death caps: 97.5% top-1 deadly, 98.8% in top 3. Of the 5 misses, 3 are A. toxica named Diem's Amanita, which already carries the genus-level Amanita warning; 2 get no warning: one A. toxica named Stubble Rosegill (Volvopluteus gloiocephalus, a known look-alike) and one Gyromitra antarctica named Plectania chilensis. Hardest species: Cyttaria hariotii and Diem's Amanita (80%), Bondarzewia guaitecasensis (82%), A. toxica (87%). Since the app warns whenever a deadly species is in the top 3, only 1 of the 77 deadly photos would get no warning. Open question for the user: add a sourced look-alike warning for Volvopluteus gloiocephalus. Next: export the fine-tuned model to ONNX for the browser app."
+  },
+  {
+    "date": "2026-12-10",
+    "title": "Look-alike warning and ONNX export",
+    "text": "Look-alike warning: Lazo lists Volvopluteus gloiocephalus (as Volvariella speciosa, p. 269) among edible species, so it gets no toxicity level. It does get a new kind of warning, stored in lookalike_es / lookalike_en with a required lookalike_source: it can look like the deadly Amanitas, since both have a volva, and Lazo's key (pp. 25-26) separates them by spore print colour (pink vs white). The fine-tuned model had named one A. toxica test photo as this species. The text is paraphrased, not copied. ONNX: the fine-tuned classifier was exported for the browser app (whole photo, no detector needed). On 600 test photos run with onnxruntime-node, fp16 weights (173 MB) give the same top guess as PyTorch on every photo (the checkpoint is already stored in 16 bits, so nothing is lost); int8 (87 MB) changes the top guess on 0.7% of photos. fp16 is used, because a different answer on a deadly species is not worth the smaller download. web/models/classifier.onnx and web/data/species.json (now with toxicity and look-alike fields) are ready; the web app's JavaScript and interface text are still the bird version and are next."
+  },
+  {
+    "date": "2026-12-10",
+    "title": "Browser app adapted to fungi",
+    "text": "The browser app (web/) now runs the fine-tuned classifier on the whole photo; the bird detectors, crop view, songs and avesdechile links are gone. Safety: a 'never eat a mushroom identified with this app' notice is always shown; a red warning appears whenever a deadly species is among the 3 most likely guesses, with or without the place-and-season prior, and gives the CITUC poison-centre number; each species shows its own sourced toxicity level or look-alike warning with Lazo's pages, and species without one read 'no specific warning in our source; that does not mean it is safe'. Every sentence about eating, taste or toxicity is removed from the Wikipedia summaries at export (about a dozen called a species edible), and the export fails if one is left. Six reference photos that were 'all rights reserved' were replaced with Creative Commons photos from our own data. Confidence is calibrated (temperature 0.63, fitted on validation: calibration error 14.3% -> 1.6%), and 'Not sure' now appears below 70% instead of the bird app's 40%: it flags 3.1% of test photos, half of which are wrong. Checks: the JavaScript pipeline over all 2,387 test photos gives 95.8% top-1 (96.1% with region and month), the same as Python; the deadly warning appears for 98.7% of the 77 deadly-species photos and for 7.6% of other photos (mostly other Amanitas); in Edge, 34 identifications in Spanish and English ran without errors and every deadly photo showed the warning, about 1 second per photo."
+  },
+  {
+    "date": "2026-12-10",
+    "title": "Published: huggingface.co/spaces/Piposaurio24/chile-fungi-id",
+    "text": "The browser app is live as a free static Hugging Face Space (page: https://piposaurio24-chile-fungi-id.static.hf.space/). 14 files, about 188 MB, most of it the model. The real-browser check against the live page passed: 34 identifications in Spanish and English without errors, the deadly warning on all 12 deadly-species photos, about 1 second per photo once the model is downloaded."
+  },
+  {
+    "date": "2026-12-10",
+    "title": "True morels (Morchella) added as a 57th class",
+    "text": "The live model named a morel photo as a shaggy mane: morels were not among the 56 species, because no single Morchella species reaches 100 research-grade Chilean observations (M. rufobrunnea has 72). They were added as one genus-level class with every Chilean observation that has Creative Commons photos: 375 of 545 (89 research grade, 286 'needs ID' or casual; the other 170 have only all-rights-reserved photos), 596 photos. Unverified observations go to training only (new country code CLU), so validation (20 photos) and test (24 photos) are research grade. Any observation where someone had proposed another genus or species, such as the false morel Gyromitra, would have been dropped; none had (901 identifications checked). Splits of the 56 earlier species were kept exactly, so both models were compared on the same photos. Morels get a sourced look-alike warning pointing to the false morel (Lazo pp. 25, 255, 279, 303). Results: test top-1 95.9% (96.5% with region and month) on 2,411 photos; morels 23 of 24 right; on the 2,387 earlier photos 95.9% vs 95.7%. Safety: deadly species among the top 3 stays at 98.7% of 77 photos, and the single photo without a warning is the same Gyromitra photo the old model missed. A deadly species as top guess fell from 93.5% to 89.6%: two Amanita toxica photos now come first as Diem's Amanita (A. toxica second), and one Gyromitra photo comes first as 'true morels' (Gyromitra second, 8%). All three still show the red warning, and the morel card always shows the false-morel warning. The JavaScript pipeline gives the same numbers (96.0% top-1, 98.7% warned). The 56-species data and model are kept in backup/v1_56species."
+  },
+  {
+    "date": "2026-12-10",
+    "title": "Published the 57-species version with true morels",
+    "text": "The live Space (huggingface.co/spaces/Piposaurio24/chile-fungi-id) now runs the model with true morels. The live page serves the new model, and the real-browser check against it passed: 34 identifications in Spanish and English without errors, the deadly warning on all 12 deadly-species photos, about 1 second per photo. A morel test photo is named Morchelas at 98% with the false-morel warning; the false-morel photo the model calls a morel shows the red deadly warning (Gyromitra second, 8%) and the false-morel warning. Browsers that had the 56-species model download the new one, because the model cache was renamed."
+  },
+  {
+    "date": "2026-12-10",
+    "title": "Removed the old server app",
+    "text": "The Gradio server app inherited from the Bird App is gone: app/app.py, app/text.py, app/README.md, app/prior.py, app/requirements.txt and src/deploy_space.py. The region list moved into app/i18n.py, and src/export_app.py no longer copies server-only files. app/ now holds only what the site build reads: the model, its settings, the prior, species info and the interface text. The rebuilt site data is byte-for-byte the same as before, so the live page needs no update, and all 32 tests pass. The Bird App is not affected."
+  }
+]

@@ -1,0 +1,98 @@
+{
+  "val_top1_plain": 0.9642857142857143,
+  "val_top1_flip_tta": 0.9668367346938775,
+  "flip_tta_used": false,
+  "test_top1_plain": 0.9572685379136993,
+  "test_top1_flip_tta": 0.9585253456221198,
+  "bootstrap_95ci": {
+    "finetuned_top1": [
+      0.9473878164490088,
+      0.9655176128006656
+    ],
+    "probe_top1": [
+      0.9126619306310071,
+      0.937860388757552
+    ],
+    "gain": [
+      0.020260008989341924,
+      0.04331615737410199
+    ]
+  },
+  "temperature": 0.6257463354301912,
+  "test_ece_raw": 0.1426336823283353,
+  "test_ece_calibrated": 0.015683409280741047,
+  "test_mean_confidence_raw": 0.8151205778121948,
+  "test_mean_confidence_calibrated": 0.9691681265830994,
+  "selective": [
+    {
+      "probs": "raw",
+      "threshold": 0.3,
+      "answered": 0.9832425638877251,
+      "accuracy_answered": 0.9667660843630166,
+      "accuracy_flagged": 0.4
+    },
+    {
+      "probs": "raw",
+      "threshold": 0.4,
+      "answered": 0.9648093841642229,
+      "accuracy_answered": 0.9730785931393834,
+      "accuracy_flagged": 0.5238095238095238
+    },
+    {
+      "probs": "raw",
+      "threshold": 0.5,
+      "answered": 0.9459572685379137,
+      "accuracy_answered": 0.9805137289636847,
+      "accuracy_flagged": 0.5503875968992248
+    },
+    {
+      "probs": "raw",
+      "threshold": 0.6,
+      "answered": 0.9241726015919565,
+      "accuracy_answered": 0.985947416137806,
+      "accuracy_flagged": 0.6077348066298343
+    },
+    {
+      "probs": "raw",
+      "threshold": 0.7,
+      "answered": 0.8877251780477587,
+      "accuracy_answered": 0.9905615856536102,
+      "accuracy_flagged": 0.6940298507462687
+    },
+    {
+      "probs": "calibrated",
+      "threshold": 0.3,
+      "answered": 0.9974863845831587,
+      "accuracy_answered": 0.9596808063838723,
+      "accuracy_flagged": 0.0
+    },
+    {
+      "probs": "calibrated",
+      "threshold": 0.4,
+      "answered": 0.99329702555509,
+      "accuracy_answered": 0.9611978068325601,
+      "accuracy_flagged": 0.375
+    },
+    {
+      "probs": "calibrated",
+      "threshold": 0.5,
+      "answered": 0.9844993715961458,
+      "accuracy_answered": 0.9663829787234043,
+      "accuracy_flagged": 0.3783783783783784
+    },
+    {
+      "probs": "calibrated",
+      "threshold": 0.6,
+      "answered": 0.9777963971512359,
+      "accuracy_answered": 0.9695801199657241,
+      "accuracy_flagged": 0.41509433962264153
+    },
+    {
+      "probs": "calibrated",
+      "threshold": 0.7,
+      "answered": 0.9681608713866778,
+      "accuracy_answered": 0.9718736477715275,
+      "accuracy_flagged": 0.5131578947368421
+    }
+  ]
+}
